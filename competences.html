@@ -31,7 +31,7 @@
         <a href="competences.html">⌘ &nbsp; competences.html</a>
         <a href="formation.html">▤ &nbsp; formation.html</a>
         <a href="contact.html">✉ &nbsp; contact.html</a>
-        <a href="activites.html">✦ &nbsp; activites.html</a>
+        <a href="activites.html">activites.html</a>
       </div>
     </div>
 
@@ -72,60 +72,51 @@
       <div class="hero-copy">
         <p class="eyebrow">03 / COMPÉTENCES</p>
         <h1>Mes outils pour<br><em>donner vie aux idées.</em></h1>
-        <p class="intro">Un univers de compétences, de créativité et de découvertes. Explore ma constellation pour en savoir plus.</p>
-        <p class="constellation-hint">✦ Survole ou déplace les étoiles pour explorer.</p>
+        <p class="intro">Un univers de compétences, de créativité et de découvertes. Chaque cœur est une compétence.</p>
+        <p class="constellation-hint">Survole un cœur pour découvrir la compétence.</p>
       </div>
 
-      <div class="constellation" aria-label="Constellation interactive de mes compétences">
-        <svg class="orbit orbit-a" viewBox="0 0 500 400" aria-hidden="true">
-          <ellipse cx="250" cy="200" rx="205" ry="105"/>
-        </svg>
-        <svg class="orbit orbit-b" viewBox="0 0 500 400" aria-hidden="true">
-          <ellipse cx="250" cy="200" rx="155" ry="175"/>
-        </svg>
-        <svg class="orbit orbit-c" viewBox="0 0 500 400" aria-hidden="true">
-          <ellipse cx="250" cy="200" rx="225" ry="65"/>
+      <div class="coeurs" aria-label="Mes compétences : chaque cœur est une compétence">
+        <!-- le trajet en forme de cœur que suivent les petits cœurs -->
+        <svg class="trajet" viewBox="0 0 500 420" aria-hidden="true">
+          <path id="trajet" d="M236 149 C 221 111, 168 99, 143 133 C 115 173, 156 217, 181 254 C 196 279, 188 302, 181 319 C 224 279, 286 260, 329 217 C 367 177, 354 118, 305 118 C 267 118, 244 133, 236 149 Z"/>
         </svg>
 
-        <span class="constellation-center" aria-hidden="true">✧</span>
+        <!-- la flèche au centre, qui tourne sur elle-même -->
+        <div class="fleche" aria-hidden="true"><img src="img/competences/fleche.png" alt=""></div>
 
-        <!-- DESIGN & CRÉATION -->
-        <button class="constellation-star design" style="--x:50%;--y:7%" data-name="Charte graphique" data-domain="Design & création" data-info="Créer une identité visuelle cohérente en travaillant les couleurs, les typographies, les formes et les éléments graphiques.">✦<span>Charte graphique</span></button>
-        <button class="constellation-star design" style="--x:78%;--y:17%" data-name="Moodboard" data-domain="Design & création" data-info="Réaliser des planches d'inspiration pour définir une ambiance, un univers visuel et une direction artistique.">✦<span>Moodboard</span></button>
-        <button class="constellation-star design" style="--x:91%;--y:39%" data-logo="figma.svg" data-name="Figma" data-domain="Design & création" data-info="Concevoir des maquettes, organiser des interfaces et réaliser des prototypes interactifs.">✦<span>Figma</span></button>
-        <button class="constellation-star design" style="--x:82%;--y:72%" data-logo="photoshop.svg" data-name="Photoshop" data-domain="Design & création" data-info="Retoucher des photographies, travailler les images et réaliser des compositions graphiques.">✦<span>Photoshop</span></button>
-        <button class="constellation-star design" style="--x:53%;--y:91%" data-logo="illustrator.svg" data-name="Illustrator" data-domain="Design & création" data-info="Créer des illustrations vectorielles, des logos et des éléments d'identité visuelle.">✦<span>Illustrator</span></button>
-        <button class="constellation-star design" style="--x:20%;--y:76%" data-logo="indesign.svg" data-name="InDesign" data-domain="Design & création" data-info="Réaliser des mises en page et organiser des supports de communication imprimés ou numériques.">✦<span>InDesign</span></button>
-        <button class="constellation-star design" style="--x:8%;--y:42%" data-name="Recherche visuelle" data-domain="Design & création" data-info="Explorer des références, des styles et des inspirations pour construire un univers graphique adapté à un projet.">✦<span>Recherche visuelle</span></button>
-
-        <!-- DÉVELOPPEMENT WEB -->
-        <button class="constellation-star web" style="--x:35%;--y:18%" data-logo="html.svg" data-name="HTML" data-domain="Développement web" data-info="Structurer le contenu des pages web à l'aide de balises et organiser les différentes sections.">✦<span>HTML</span></button>
-        <button class="constellation-star web" style="--x:64%;--y:18%" data-logo="css.svg" data-name="CSS" data-domain="Développement web" data-info="Mettre en forme les pages, travailler les couleurs, les mises en page, les animations et le responsive design.">✦<span>CSS</span></button>
-        <button class="constellation-star web" style="--x:72%;--y:42%" data-logo="javascript.svg" data-name="JavaScript" data-domain="Développement web" data-info="Ajouter des interactions et des comportements dynamiques aux pages web.">✦<span>JavaScript</span></button>
-        <button class="constellation-star web" style="--x:63%;--y:77%" data-logo="php.svg" data-name="PHP objet" data-domain="Développement web" data-info="Organiser le code avec des classes et des objets pour développer des applications web.">✦<span>PHP objet</span></button>
-        <button class="constellation-star web" style="--x:37%;--y:77%" data-name="MVC / CRUD" data-domain="Développement web" data-info="Structurer une application avec le modèle MVC et gérer la création, la lecture, la modification et la suppression de données.">✦<span>MVC / CRUD</span></button>
-        <button class="constellation-star web" style="--x:28%;--y:43%" data-logo="mysql.svg" data-name="MySQL / PDO" data-domain="Développement web" data-info="Créer et interroger une base de données et établir une connexion depuis PHP avec PDO.">✦<span>MySQL / PDO</span></button>
-        <button class="constellation-star web" style="--x:50%;--y:30%" data-logo="wordpress.svg" data-name="WordPress" data-domain="Développement web" data-info="Créer, personnaliser et gérer des sites web à l'aide d'un système de gestion de contenu.">✦<span>WordPress</span></button>
-
-        <!-- AUDIOVISUEL -->
-        <button class="constellation-star audio" style="--x:14%;--y:18%" data-logo="capcut.png" data-name="CapCut" data-domain="Audiovisuel" data-info="Monter des vidéos, assembler des séquences et ajouter des effets, transitions et sous-titres.">✦<span>CapCut</span></button>
-        <button class="constellation-star audio" style="--x:87%;--y:84%" data-logo="davinci.svg" data-name="DaVinci Resolve" data-domain="Audiovisuel" data-info="Réaliser du montage vidéo et découvrir les différentes étapes de post-production.">✦<span>DaVinci Resolve</span></button>
+        <button class="coeur design" data-name="Charte graphique" data-domain="Design & création" data-info="Créer une identité visuelle cohérente en travaillant les couleurs, les typographies, les formes et les éléments graphiques."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Charte graphique</span></button>
+        <button class="coeur design" data-name="Moodboard" data-domain="Design & création" data-info="Réaliser des planches d'inspiration pour définir une ambiance, un univers visuel et une direction artistique."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Moodboard</span></button>
+        <button class="coeur design" data-logo="figma.svg" data-name="Figma" data-domain="Design & création" data-info="Concevoir des maquettes, organiser des interfaces et réaliser des prototypes interactifs."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Figma</span></button>
+        <button class="coeur design" data-logo="photoshop.svg" data-name="Photoshop" data-domain="Design & création" data-info="Retoucher des photographies, travailler les images et réaliser des compositions graphiques."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Photoshop</span></button>
+        <button class="coeur design" data-logo="illustrator.svg" data-name="Illustrator" data-domain="Design & création" data-info="Créer des illustrations vectorielles, des logos et des éléments d'identité visuelle."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Illustrator</span></button>
+        <button class="coeur design" data-logo="indesign.svg" data-name="InDesign" data-domain="Design & création" data-info="Réaliser des mises en page et organiser des supports de communication imprimés ou numériques."><img src="img/competences/coeur-bordeaux.png" alt=""><span>InDesign</span></button>
+        <button class="coeur design" data-name="Recherche visuelle" data-domain="Design & création" data-info="Explorer des références, des styles et des inspirations pour construire un univers graphique adapté à un projet."><img src="img/competences/coeur-bordeaux.png" alt=""><span>Recherche visuelle</span></button>
+        <button class="coeur web" data-logo="html.svg" data-name="HTML" data-domain="Développement web" data-info="Structurer le contenu des pages web à l'aide de balises et organiser les différentes sections."><img src="img/competences/coeur-bleu.png" alt=""><span>HTML</span></button>
+        <button class="coeur web" data-logo="css.svg" data-name="CSS" data-domain="Développement web" data-info="Mettre en forme les pages, travailler les couleurs, les mises en page, les animations et le responsive design."><img src="img/competences/coeur-bleu.png" alt=""><span>CSS</span></button>
+        <button class="coeur web" data-logo="javascript.svg" data-name="JavaScript" data-domain="Développement web" data-info="Ajouter des interactions et des comportements dynamiques aux pages web."><img src="img/competences/coeur-bleu.png" alt=""><span>JavaScript</span></button>
+        <button class="coeur web" data-logo="php.svg" data-name="PHP objet" data-domain="Développement web" data-info="Organiser le code avec des classes et des objets pour développer des applications web."><img src="img/competences/coeur-bleu.png" alt=""><span>PHP objet</span></button>
+        <button class="coeur web" data-name="MVC / CRUD" data-domain="Développement web" data-info="Structurer une application avec le modèle MVC et gérer la création, la lecture, la modification et la suppression de données."><img src="img/competences/coeur-bleu.png" alt=""><span>MVC / CRUD</span></button>
+        <button class="coeur web" data-logo="mysql.svg" data-name="MySQL / PDO" data-domain="Développement web" data-info="Créer et interroger une base de données et établir une connexion depuis PHP avec PDO."><img src="img/competences/coeur-bleu.png" alt=""><span>MySQL / PDO</span></button>
+        <button class="coeur web" data-logo="wordpress.svg" data-name="WordPress" data-domain="Développement web" data-info="Créer, personnaliser et gérer des sites web à l'aide d'un système de gestion de contenu."><img src="img/competences/coeur-bleu.png" alt=""><span>WordPress</span></button>
+        <button class="coeur audio" data-logo="capcut.png" data-name="CapCut" data-domain="Audiovisuel" data-info="Monter des vidéos, assembler des séquences et ajouter des effets, transitions et sous-titres."><img src="img/competences/coeur-jaune.png" alt=""><span>CapCut</span></button>
+        <button class="coeur audio" data-logo="davinci.svg" data-name="DaVinci Resolve" data-domain="Audiovisuel" data-info="Réaliser du montage vidéo et découvrir les différentes étapes de post-production."><img src="img/competences/coeur-jaune.png" alt=""><span>DaVinci Resolve</span></button>
       </div>
     </section>
 
     <section class="skills-information">
       <div class="skills-legend">
-        <span><i class="legend-design"></i> Design & création</span>
-        <span><i class="legend-web"></i> Développement web</span>
-        <span><i class="legend-audio"></i> Audiovisuel</span>
+        <span><img src="img/competences/coeur-bordeaux.png" alt=""> Design & création</span>
+        <span><img src="img/competences/coeur-bleu.png" alt=""> Développement web</span>
+        <span><img src="img/competences/coeur-jaune.png" alt=""> Audiovisuel</span>
       </div>
 
       <article class="skill-detail" id="skill-detail" aria-live="polite">
-        <span class="detail-symbol">✦</span>
+        <span class="detail-symbol"><img src="img/competences/coeur-bordeaux.png" alt=""></span>
         <div>
-          <p id="detail-domain">EXPLORER LA CONSTELLATION</p>
-          <h2 id="detail-name">Choisis une étoile</h2>
-          <p id="detail-description">Survole ou sélectionne une étoile pour découvrir la compétence qui se cache derrière.</p>
+          <p id="detail-domain">MES COMPÉTENCES</p>
+          <h2 id="detail-name">Choisis un cœur</h2>
+          <p id="detail-description">Survole ou sélectionne un cœur pour découvrir la compétence qui se cache derrière.</p>
         </div>
       </article>
     </section>

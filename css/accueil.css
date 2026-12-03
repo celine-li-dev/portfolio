@@ -232,3 +232,106 @@
         height: 190px;
     }
 }
+
+/* ============================================================
+   TERMINAL + CHAT (pour enlever : supprime ce bloc)
+   ============================================================ */
+.studio {
+    position: relative;
+    width: min(100%, 430px);
+    justify-self: center;
+    padding-top: 150px;           /* la place du chat assis sur le terminal */
+}
+
+/* le terminal */
+.term {
+    position: relative;
+    z-index: 1;
+    background: #241c1f;
+    border-radius: 14px;
+    box-shadow: 0 24px 50px #70464a33;
+    overflow: hidden;
+}
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 14px;
+    background: #2f2529;
+}
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e8857a; }
+.term-bar i:nth-child(2) { background: #e9c46a; }
+.term-bar i:nth-child(3) { background: #8cc084; }
+.term-bar span { margin-left: 8px; font: 11px var(--mono); color: #9c8a8e; }
+.term-body {
+    margin: 0;
+    min-height: 190px;
+    padding: 16px 18px 20px;
+    font: 13px/1.75 var(--mono);
+    color: #f4e9e6;
+    white-space: pre-wrap;
+}
+.term-body b { color: #e7a9b4; font-weight: 500; }
+.term-body span { color: #a99a9d; }
+.curseur {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: #e7a9b4;
+    animation: clignote 1s steps(1) infinite !important;
+}
+@keyframes clignote { 50% { opacity: 0; } }
+
+/* le chat assis sur le terminal */
+.chat {
+    position: absolute;
+    right: 34px;
+    top: 0;
+    z-index: 2;
+    width: 170px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform-origin: bottom center;
+}
+.chat img { display: block; width: 100%; filter: drop-shadow(0 10px 10px #70464a33); }
+.chat:hover img { transform: rotate(-4deg); transition: transform .3s; }
+.chat.saute { animation: saute .5s ease; }
+@keyframes saute {
+    40% { transform: translateY(-16px) scale(1.03, .97); }
+    70% { transform: translateY(0) scale(.98, 1.02); }
+}
+
+/* la bulle du chat */
+.bulle {
+    position: absolute;
+    right: 120px;
+    top: 14px;
+    padding: 8px 12px;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font: 500 12px var(--sans);
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s, transform .25s;
+    pointer-events: none;
+}
+.chat.parle .bulle { opacity: 1; transform: none; }
+
+@media (max-width: 1050px) {
+    .chat { width: 140px; }
+    .studio { padding-top: 124px; }
+}
+/* mobile : le terminal reste, le chat se fait petit */
+@media (max-width: 700px) {
+    .studio { margin-top: 28px; padding-top: 96px; }
+    .chat { width: 105px; right: 22px; }
+    .bulle { right: 80px; }
+    .term-body { font-size: 12px; min-height: 170px; }
+}

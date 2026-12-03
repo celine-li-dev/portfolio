@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/accueil.css">
   <script src="js/base.js" defer></script>
+  <script src="js/accueil.js" defer></script>
 </head>
 
 <body data-page="index">
@@ -32,7 +33,7 @@
       <a href="competences.html">⌘ &nbsp; competences.html</a>
       <a href="formation.html">▤ &nbsp; formation.html</a>
       <a href="contact.html">✉ &nbsp; contact.html</a>
-      <a href="activites.html">✦ &nbsp; activites.html</a>
+      <a href="activites.html">activites.html</a>
     </div>
   </div>
 
@@ -89,20 +90,19 @@
       <a class="btn outline" href="docs/cv.pdf" download>Télécharger mon CV ↓</a>
     </div>
 
-    <p class="handwritten">Créative & Curieuse <span>✳</span></p>
+    
   </div>
 
-  <div class="portrait-wrap">
-    <div class="orbit orbit-a"></div>
-    <div class="orbit orbit-b"></div>
-
-    <div class="desk-photo">
-      <img src="img/accueil/chat.png" alt="Un chaton noir assis, les yeux grands ouverts">
+  <!-- === TERMINAL + CHAT (pour enlever : supprime ce bloc et js/accueil.js) === -->
+  <div class="studio">
+    <button class="chat" type="button" aria-label="Caresser le chat">
+      <img src="img/accueil/chat.png" alt="Mon chaton noir, assis sur le terminal">
+      <span class="bulle" aria-live="polite"></span>
+    </button>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>celine@portfolio ~ zsh</span></div>
+      <pre class="term-body" id="term"></pre>
     </div>
-
-    <span class="sticker">&lt;creative /&gt;</span>
-    <span class="sparkle">✦</span>
-    <div class="status"><span class="dot"></span> actuellement en train de créer</div>
   </div>
 
   <span class="hero-index">01 — PORTFOLIO</span>

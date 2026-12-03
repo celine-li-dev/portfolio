@@ -58,7 +58,6 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   const SWAP = {};
   SWAP[0x2190] = chr(0x2039);   // ←  devient ‹
   SWAP[0x2192] = CHEVRON;       // →  devient ›
-  SWAP[0x2733] = chr(0x2726);   // ✳  devient ✦
   SWAP[0x2709] = '@';           // ✉  devient @
   SWAP[0x2715] = chr(0xD7);     // ✕  devient ×
 
@@ -154,4 +153,39 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   end.appendChild(button);
   if (contact) end.appendChild(contact);
   if (burger) end.appendChild(burger);
+})();
+
+// Petite animation : les blocs apparaissent doucement quand on descend dans la page.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const blocs = document.querySelectorAll(
+    '.project-card, .project-row, .timeline-item, .quick-about, .about-copy, .contact-panel, .skill-detail, .skills-legend, .detail-layout, .preview-section .section-head'
+  );
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu');
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  blocs.forEach((b) => { b.classList.add('apparait'); obs.observe(b); });
+})();
+
+// Header : le nom à côté du logo, et le texte des liens qui « roule » au survol.
+(() => {
+  const topbar = document.querySelector('.topbar');
+  if (!topbar) return;
+  const brand = topbar.querySelector('.brand');
+  if (brand && !topbar.querySelector('.brand-name')) {
+    const nom = document.createElement('a');
+    nom.className = 'brand-name';
+    nom.href = brand.getAttribute('href');
+    nom.innerHTML = '<b>Céline Li</b><small>design · dev · vidéo</small>';
+    brand.after(nom);
+  }
+  topbar.querySelectorAll('nav a').forEach((a) => {
+    const texte = a.textContent.trim();
+    a.innerHTML = '<span class="masque"><span class="roule" data-texte="' + texte + '">' + texte + '</span></span>';
+  });
 })();

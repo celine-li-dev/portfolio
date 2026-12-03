@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
 /* STYLES COMMUNS : couleurs, polices, explorateur, navigation, boutons et footer */
 
 /* Variables et base */
@@ -273,7 +273,7 @@ footer { font-size:12px; }
 /* Éléments décoratifs retirés */
 .eyebrow { display:none; }
 .project-row .eyebrow,.detail-info .eyebrow,.timeline-item .eyebrow { display:block; }
-.dot,.handwritten,.portrait-wrap .orbit,.sticker,.sparkle,.status,.hero-index,.art-label,.explorer .terminal { display:none !important; }
+.dot,.handwritten,.portrait-wrap .orbit,.sticker,.sparkle,.status,.hero-index,.art-label { display:none !important; }
 
 /* Mobile : pas de chat sur l'accueil */
 @media (max-width:700px) { body .portrait-wrap { display:none; } }
@@ -281,3 +281,77 @@ footer { font-size:12px; }
 /* Badge « Nouveau » sur le projet mis en avant */
 .art-label.badge { display:inline-block !important; z-index:1; background:var(--wine); color:#fff; font:600 11px var(--sans); letter-spacing:.02em; padding:6px 11px; }
 [data-theme="dark"] .art-label.badge { background:#a8646a; }
+
+/* ============================================================
+   VERSION SIMPLE
+   3 typos : Bricolage Grotesque (titres, côté créa), DM Sans (textes),
+   JetBrains Mono (petits détails « code », côté dev)
+   ============================================================ */
+:root { --title:'Bricolage Grotesque',sans-serif; --serif:var(--title); --script:var(--title); --mono:'JetBrains Mono',monospace; }
+.hero h1,.page-hero h1 { font-family:var(--title); font-weight:600; letter-spacing:-.03em; line-height:1.02; font-size:clamp(40px,5vw,66px); }
+.hero h1 em,.page-hero h1 em,h2 em { font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; letter-spacing:inherit; line-height:inherit; color:var(--wine); }
+h2,.quick-about h2,.about-copy h2,.contact-panel h2,.project-row h2,body .skill-detail h2,.timeline-item h2,.footer-name { font-family:var(--title); font-weight:600; letter-spacing:-.02em; }
+
+/* ---- Accueil : pas d'explorateur, le site prend toute la largeur ----
+   (les autres pages gardent l'explorateur et son terminal à gauche) */
+body[data-page="index"] .explorer { display:none !important; }
+body[data-page="index"] main { margin:0 auto; max-width:1240px; padding:18px 24px 0; }
+@media (max-width:900px) { body[data-page="index"] main { padding:10px 10px 0; } }
+.topbar-end { margin-left:auto; }
+/* sur les pages avec explorateur, le logo est déjà à gauche : on ne le répète pas dans le header */
+@media (min-width:901px) { body:not([data-page="index"]) .topbar .brand,body:not([data-page="index"]) .brand-name { display:none; } }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.topbar { background:var(--paper); }
+/* le logo : il bascule un peu au survol */
+.topbar .brand { display:block; width:30px; flex:none; transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+.topbar .brand:hover { transform:rotate(-10deg) scale(1.12); }
+/* le nom à côté du logo (ajouté par base.js) */
+.brand-name { display:flex; flex-direction:column; margin-left:10px; margin-right:auto; line-height:1.15; }
+@media (min-width:901px) { .topbar { position:sticky; } .topbar nav { position:absolute; left:50%; translate:-50% 0; } }
+.brand-name b { font:600 15px var(--title); color:var(--ink); }
+.brand-name small { font:400 10px var(--mono); color:var(--muted); }
+
+/* les liens : le texte « roule » vers le haut et une copie bordeaux arrive par en dessous */
+.topbar nav a { position:relative; border-radius:0; white-space:nowrap; }
+.masque { display:block; overflow:hidden; line-height:1.4; }
+.topbar nav a:hover,.topbar nav a.active { background:none; color:var(--ink); }
+.roule { position:relative; display:block; transition:transform .45s cubic-bezier(.7,0,.2,1); }
+.roule::after { content:attr(data-texte); position:absolute; left:0; top:100%; color:var(--wine); font-weight:600; }
+.topbar nav a:hover .roule { transform:translateY(-100%); }
+/* le trait fin sous le lien : il se dessine au survol et reste sous la page en cours */
+.topbar nav a::after { content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1.5px; background:var(--wine); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+.topbar nav a:hover::after,.topbar nav a.active::after { transform:scaleX(1); }
+
+/* « Me contacter » : le bordeaux remplit le bouton par en bas */
+.contact-link { position:relative; overflow:hidden; isolation:isolate; transition:color .35s, border-color .35s; }
+.contact-link::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--wine); transform:translateY(101%); border-radius:inherit; transition:transform .4s cubic-bezier(.7,0,.2,1); }
+.contact-link:hover { color:#fff; border-color:var(--wine); }
+.contact-link:hover::before { transform:none; }
+
+@media (max-width:900px) {
+    .brand-name { margin-left:8px; }
+    .topbar.has-menu.open nav a .roule::after { display:none; }
+}
+
+/* ============================================================
+   PETITES ANIMATIONS
+   ============================================================ */
+/* boutons : ils se soulèvent un peu */
+.btn { transition:transform .25s ease, box-shadow .25s; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 8px 18px #70464a22; }
+/* images : aucun effet au survol */
+img[data-zoom]:hover { transform:none; }
+/* titre de page : les lignes montent à l'arrivée */
+.hero h1 > :not(br),.page-hero h1 > :not(br) { display:inline-block; animation:monte .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 em,.page-hero h1 em { animation-delay:.15s; }
+@keyframes monte { from { opacity:0; transform:translateY(40%); } }
+/* les blocs apparaissent quand on descend (classes ajoutées par base.js) */
+.apparait { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+.apparait.vu { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) {
+    .hero h1 > :not(br),.page-hero h1 > :not(br) { animation:none; }
+    .apparait { opacity:1; transform:none; transition:none; }
+}
