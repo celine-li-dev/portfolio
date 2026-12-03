@@ -292,14 +292,22 @@ footer { font-size:12px; }
 .hero h1 em,.page-hero h1 em,h2 em { font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; letter-spacing:inherit; line-height:inherit; color:var(--wine); }
 h2,.quick-about h2,.about-copy h2,.contact-panel h2,.project-row h2,body .skill-detail h2,.timeline-item h2,.footer-name { font-family:var(--title); font-weight:600; letter-spacing:-.02em; }
 
-/* ---- Accueil : pas d'explorateur, le site prend toute la largeur ----
-   (les autres pages gardent l'explorateur et son terminal à gauche) */
+/* ---- Mise en page : le même header sur toutes les pages ----
+   Accueil : pas d'explorateur (il y a Lizi et le terminal).
+   Autres pages : le petit explorateur + terminal à gauche, SOUS le header. */
+main { margin:0 auto !important; max-width:1240px; padding:18px 24px 0 !important; }
 body[data-page="index"] .explorer { display:none !important; }
-body[data-page="index"] main { margin:0 auto; max-width:1240px; padding:18px 24px 0; }
-@media (max-width:900px) { body[data-page="index"] main { padding:10px 10px 0; } }
-.topbar-end { margin-left:auto; }
-/* sur les pages avec explorateur, le logo est déjà à gauche : on ne le répète pas dans le header */
-@media (min-width:901px) { body:not([data-page="index"]) .topbar .brand,body:not([data-page="index"]) .brand-name { display:none; } }
+.explorer .monogram { display:none; }               /* pas de logo dans l'explorateur : il est déjà dans le header */
+.explorer .explorer-label { margin-top:0; }
+@media (min-width:901px) {
+    body:not([data-page="index"]) .explorer {
+        top:94px;                                    /* juste sous le header */
+        left:calc(max(0px, (100vw - 1240px) / 2) + 24px);
+        width:222px;
+    }
+    body:not([data-page="index"]) main > :not(.topbar) { margin-left:246px; }
+}
+@media (max-width:900px) { main { padding:10px 10px 0 !important; } }
 
 /* ============================================================
    HEADER

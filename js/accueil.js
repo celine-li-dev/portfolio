@@ -47,7 +47,7 @@
   const chat = document.querySelector('.chat');
   if (!chat) return;
   const bulle = chat.querySelector('.bulle');
-  const phrases = ['Miaou, je suis Li, le chat de Céline.', 'Tu as vu ses projets ?', 'Elle code, moi je surveille', 'Encore une caresse ?', 'Prrrr…'];
+  const phrases = ['Miaou, je suis Lizi, le chat de Céline.', 'Tu as vu ses projets ?', 'Elle code, moi je surveille', 'Encore une caresse ?', 'Prrrr…'];
   let i = 0;
 
   chat.addEventListener('click', () => {
