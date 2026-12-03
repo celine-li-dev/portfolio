@@ -1,12 +1,12 @@
-/* Page « Formation » (formation.html) : frise du parcours. */
+/* page formation : mon parcours 我的学习经历 */
 
-/* Sections communes */
+/* sections */
 
 .timeline-page {
     margin: 25px 2.5% 65px;
 }
 
-/* Formation */
+/* la frise 时间线 */
 
 .timeline-page {
     border-left: 1px solid var(--rose);

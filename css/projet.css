@@ -1,13 +1,13 @@
-/* Pages de détail d'un projet (dossier projets/) : visuel principal, informations et galerie. */
+/* pages d'un projet : grande image + infos + galerie 项目详情页 */
 
-/* Sections communes */
+/* sections */
 
 .detail-layout,
 .detail-next {
     margin: 25px 2.5% 65px;
 }
 
-/* À propos */
+/* à propos du projet */
 
 .detail-info p {
     font-size: 12px;
@@ -15,7 +15,7 @@
     color: #765f60;
 }
 
-/* Détail des projets */
+/* détail 详情 */
 
 .detail-hero {
     padding-bottom: 10px;
@@ -58,7 +58,7 @@
     padding: 20px;
 }
 
-/* Images */
+/* images */
 
 .detail-art.marshello {
     height: 520px;
@@ -83,7 +83,7 @@
     margin: 0 2.5% 65px;
 }
 
-/* Toutes les vignettes ont la même taille ; l'image entière reste visible (clic pour l'agrandir). */
+/* toutes les vignettes pareil, clic = agrandir */
 .gallery img {
     display: block;
     width: 100%;
@@ -94,7 +94,7 @@
     border-radius: 10px;
 }
 
-/* Mobiles */
+/* mobile 手机 */
 
 @media (max-width: 700px) {
     .detail-hero {

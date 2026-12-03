@@ -1,11 +1,9 @@
-// Accueil : le terminal écrit tout seul, et le chat répond quand on clique dessus.
-
-// ---- Terminal ----
+// terminal qui écrit tt seul 自动打字
 (() => {
   const term = document.getElementById('term');
   if (!term) return;
 
-  // chaque ligne : [commande tapée, réponse affichée]
+  // [commande, réponse]
   const lignes = [
     ['whoami', 'Céline Li · étudiante BUT MMI'],
     ['ls competences/', 'design/   web/   video/'],
@@ -22,7 +20,7 @@
     if (c <= commande.length) {
       term.innerHTML = html + prompt + commande.slice(0, c) + '<i class="curseur"></i>';
       c++;
-      setTimeout(taper, 55 + Math.random() * 60);   // vitesse de frappe un peu irrégulière
+      setTimeout(taper, 55 + Math.random() * 60);
       return;
     }
     html += prompt + commande + '\n<span>' + reponse + '</span>\n';
@@ -31,7 +29,7 @@
       term.innerHTML = html + prompt + '<i class="curseur"></i>';
       setTimeout(taper, 600);
     } else {
-      term.innerHTML = html + prompt + '<i class="curseur"></i>';   // fini : le curseur clignote
+      term.innerHTML = html + prompt + '<i class="curseur"></i>';
     }
   }
 
@@ -42,11 +40,12 @@
   }
 })();
 
-// ---- Chat ----
+// Lizi 我的猫 : clic = elle saute + elle parle
 (() => {
   const chat = document.querySelector('.chat');
   if (!chat) return;
   const bulle = chat.querySelector('.bulle');
+  // ce que dit Lizi 她说的话
   const phrases = ['Miaou, je suis Lizi, le chat de Céline.', 'Tu as vu ses projets ?', 'Elle code, moi je surveille', 'Encore une caresse ?', 'Prrrr…'];
   let i = 0;
 
@@ -54,7 +53,7 @@
     bulle.textContent = phrases[i % phrases.length];
     i++;
     chat.classList.remove('saute');
-    void chat.offsetWidth;            // relance l'animation même si on clique vite
+    void chat.offsetWidth;
     chat.classList.add('saute', 'parle');
     clearTimeout(chat.t);
     chat.t = setTimeout(() => chat.classList.remove('parle'), 2200);

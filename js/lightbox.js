@@ -1,5 +1,5 @@
-// Agrandir une image au clic : il suffit d'ajouter l'attribut data-zoom sur la balise <img>.
-// Échap ferme l'image, les flèches ← → passent à l'image suivante ou précédente.
+// agrandir une image : juste mettre data-zoom sur le <img> 点击放大
+// échap = fermer, flèches ← → = image suivante / d'avant
 
 (() => {
   const box = document.createElement('div');
@@ -30,7 +30,7 @@
 
   const zoomables = () => [...document.querySelectorAll('img[data-zoom]')].filter((img) => img.isConnected);
 
-  // Les images agrandissables se choisissent aussi au clavier.
+  // marche aussi au clavier 键盘也可以
   zoomables().forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
@@ -69,7 +69,7 @@
     if (img) open(img);
   });
 
-  // Un clic sur le fond sombre (en dehors de l'image et des boutons) ferme l'image.
+  // clic sur le fond noir = ça ferme
   box.addEventListener('click', (event) => {
     if (!event.target.closest('img, button, figcaption')) close();
   });

@@ -1,7 +1,4 @@
-// Page Compétences : les cœurs tournent doucement le long d'un trajet en forme de cœur.
-// Survoler, cliquer ou sélectionner un cœur au clavier affiche sa description.
-// Quand la souris est sur la zone, les cœurs s'arrêtent pour qu'on puisse les viser.
-
+// compétences : les cœurs tournent autour de la flèche 爱心绕着箭转
 (() => {
   const zone = document.querySelector('.coeurs');
   const trajet = document.getElementById('trajet');
@@ -12,24 +9,23 @@
   const symbol = document.querySelector('.detail-symbol');
   if (!zone || !trajet || !name) return;
 
+  // vitesse : + petit = + lent
   const longueur = trajet.getTotalLength();
-  const vitesse = 0.012;              // tours par seconde (plus petit = plus lent)
-  let avance = 0;                     // de 0 à 1 : où en est le tour
+  const vitesse = 0.012;
+  let avance = 0;
   let pause = false;
   let dernier = performance.now();
   let selected = null;
 
-  // effet 3D : on imagine le cœur penché. En bas = plus près de nous (gros, devant la flèche),
-  // en haut = plus loin (petit, pâle, derrière la flèche).
+  // effet 3D : en bas = gros et devant, en haut = petit et derrière
   const boite = trajet.getBBox();
 
-  // place chaque cœur sur le trajet, régulièrement espacés
   function placer() {
-    const echelle = zone.clientWidth / 500;     // le SVG fait 500 de large
+    const echelle = zone.clientWidth / 500;
     coeurs.forEach((coeur, i) => {
       const t = ((i / coeurs.length) + avance) % 1;
       const point = trajet.getPointAtLength(t * longueur);
-      const pres = (point.y - boite.y) / boite.height;        // 0 = loin, 1 = près
+      const pres = (point.y - boite.y) / boite.height;
       coeur.style.left = point.x * echelle + 'px';
       coeur.style.top = point.y * echelle + 'px';
       coeur.style.scale = (0.7 + 0.6 * pres).toFixed(2);
@@ -45,7 +41,6 @@
     requestAnimationFrame(boucle);
   }
 
-  // si la personne préfère moins d'animations, les cœurs restent immobiles
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     placer();
     addEventListener('resize', placer);
@@ -53,10 +48,11 @@
     requestAnimationFrame(boucle);
   }
 
+  // souris dessus = les cœurs s'arrêtent 停下来
   zone.addEventListener('pointerenter', () => { pause = true; });
   zone.addEventListener('pointerleave', () => { pause = false; });
 
-  // le symbole de la carte : le logo de l'outil s'il existe, sinon le cœur de la catégorie
+  // logo de l'outil sinon le cœur
   function showLogo(coeur) {
     symbol.classList.remove('has-logo');
     symbol.innerHTML = '';
@@ -86,6 +82,7 @@
     info.textContent = coeur.dataset.info;
   }
 
+  // survol / clic sur un cœur
   coeurs.forEach((coeur) => {
     coeur.addEventListener('pointerenter', () => select(coeur));
     coeur.addEventListener('focus', () => { pause = true; select(coeur); });

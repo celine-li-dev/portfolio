@@ -1,5 +1,5 @@
-// Page Activités : carrousels de photos.
-// Les photos qui n'existent pas sont retirées toutes seules ; sans aucune photo, le carrousel disparaît.
+// carrousels des activités 活动照片
+// si une photo existe pas elle part toute seule, si y a 0 photo le carrousel disparaît
 
 document.querySelectorAll('.carousel').forEach((carousel) => {
   const track = carousel.querySelector('.carousel-track');

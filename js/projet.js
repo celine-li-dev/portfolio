@@ -1,6 +1,6 @@
-// Pages de détail d'un projet.
+// pages projet 项目页面
 
-// Retire les galeries dont aucune image n'existe.
+// si aucune image dans la galerie, on l'enlève
 window.addEventListener('load', () => {
   document.querySelectorAll('.gallery').forEach((gallery) => {
     if (!gallery.querySelector('img')) gallery.remove();

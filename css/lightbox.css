@@ -1,4 +1,4 @@
-/* Image agrandie au clic (js/lightbox.js). Utilisé sur les pages projets et sur la page Activités. */
+/* clic sur une image = elle s'agrandit 点击放大图片 (projets + activités) */
 
 img[data-zoom] {
     cursor: zoom-in;

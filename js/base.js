@@ -1,28 +1,23 @@
-// Script commun à toutes les pages.
-
-// Dossiers repliables dans l'explorateur.
+// dossiers de l'explorateur : fermés au début, clic = ouvert 点一下打开
 document.querySelectorAll('.tree-toggle').forEach((button) => {
-  button.addEventListener('click', () => {
-    const children = button.nextElementSibling;
-    const open = button.getAttribute('aria-expanded') === 'true';
-    const name = button.textContent.split('/')[0].replace(/[⌄›▰]/g, '').trim();
-    button.setAttribute('aria-expanded', String(!open));
-    children.hidden = open;
-    button.textContent = (open ? '›  ▰ ' : '⌄  ▰ ') + name + '/';
-  });
+  const children = button.nextElementSibling;
+  const name = button.textContent.split('/')[0].replace(/[⌄›▰]/g, '').trim();
+  const show = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    children.hidden = !open;
+    button.textContent = (open ? '⌄  ▰ ' : '›  ▰ ') + name + '/';
+  };
+  show(false);
+  button.addEventListener('click', () => show(button.getAttribute('aria-expanded') !== 'true'));
 });
 
-// Surligner la page active dans le menu horizontal.
+// page active dans le menu 当前页面
 const currentPage = document.body.dataset.page;
 document.querySelectorAll('.topbar nav a').forEach((link) => {
   if (link.dataset.page === currentPage) link.classList.add('active');
 });
 
-// ============================================================
-// MOBILE : menu burger + suppression des flèches/emoji
-// ============================================================
-
-// Menu burger (le bouton est créé ici : pas besoin de modifier les pages HTML)
+// menu burger pr le mobile 手机菜单
 (() => {
   const topbar = document.querySelector('.topbar');
   const nav = topbar && topbar.querySelector('nav');
@@ -49,30 +44,28 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 })();
 
-// Retire les flèches (qui deviennent des emoji sur iPhone) et remplace les autres symboles.
-// Les symboles sont écrits avec leurs numéros Unicode : aucun caractère invisible à copier.
+// enlève les flèches qui deviennent des emoji sur iphone
 (() => {
   const chr = String.fromCharCode;
-  const CHEVRON = chr(0x203A);                                 // ›
-  const DROP = [0x2197, 0x2191, 0x2193, 0x2198, 0x2196, 0x2199, 0x2194, 0x2195]; // ↗ ↑ ↓ ...  : supprimées
+  const CHEVRON = chr(0x203A);
+  const DROP = [0x2197, 0x2191, 0x2193, 0x2198, 0x2196, 0x2199, 0x2194, 0x2195];
   const SWAP = {};
-  SWAP[0x2190] = chr(0x2039);   // ←  devient ‹
-  SWAP[0x2192] = CHEVRON;       // →  devient ›
-  SWAP[0x2709] = '@';           // ✉  devient @
-  SWAP[0x2715] = chr(0xD7);     // ✕  devient ×
+  SWAP[0x2190] = chr(0x2039);
+  SWAP[0x2192] = CHEVRON;
+  SWAP[0x2709] = '@';
+  SWAP[0x2715] = chr(0xD7);
 
   const clean = (text) => {
     let out = '';
     let handled = false;
     for (const ch of text) {
       const code = ch.codePointAt(0);
-      if ((code === 0xFE0E || code === 0xFE0F) && handled) continue; // sélecteur d'emoji collé au symbole
+      if ((code === 0xFE0E || code === 0xFE0F) && handled) continue;
       handled = false;
       if (DROP.includes(code)) { out = out.replace(/\s+$/, ''); handled = true; continue; }
       if (SWAP[code]) { out += SWAP[code]; handled = true; continue; }
       out += ch;
     }
-    // Un texte qui ne contenait QUE une flèche (bouton rond) : on met un chevron
     if (out !== text && out.trim() === '') return CHEVRON;
     return out;
   };
@@ -91,7 +84,6 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
 
   textify(document.body);
 
-  // Couvre aussi les boutons créés plus tard (carrousel, zoom sur les photos)
   new MutationObserver((mutations) => {
     mutations.forEach((m) => m.addedNodes.forEach((n) => {
       if (n.nodeType === 1) textify(n);
@@ -99,7 +91,7 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
     }));
   }).observe(document.body, { childList: true, subtree: true });
 })();
-// Explorateur : on cache le terminal quand les dossiers ouverts prennent toute la place.
+// terminal caché si y a plus de place 没地方就隐藏
 (() => {
   const explorer = document.querySelector('.explorer');
   const terminal = explorer && explorer.querySelector('.terminal');
@@ -113,7 +105,7 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   if (document.fonts) document.fonts.ready.then(fit);
   fit();
 })();
-// Mode sombre : bouton jout / nuit dans la barre du haut, choix mémorisé.
+// mode jour / nuit, on garde le choix 记住选择
 (() => {
   const root = document.documentElement;
   let saved = null;
@@ -144,7 +136,6 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   });
   label();
 
-  // Ordinateur : à côté de « Me contacter ». Mobile : à côté du burger.
   const end = document.createElement('div');
   end.className = 'topbar-end';
   const contact = topbar.querySelector('.contact-link');
@@ -155,7 +146,7 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   if (burger) end.appendChild(burger);
 })();
 
-// Petite animation : les blocs apparaissent doucement quand on descend dans la page.
+// blocs qui apparaissent qd on scroll 滑动动画
 (() => {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -172,7 +163,7 @@ document.querySelectorAll('.topbar nav a').forEach((link) => {
   blocs.forEach((b) => { b.classList.add('apparait'); obs.observe(b); });
 })();
 
-// Header : le nom à côté du logo, et le texte des liens qui « roule » au survol.
+// header : mon nom + le texte du menu qui roule
 (() => {
   const topbar = document.querySelector('.topbar');
   if (!topbar) return;

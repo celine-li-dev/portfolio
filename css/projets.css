@@ -1,12 +1,12 @@
-/* Page « Projets » (projets.html) : liste des projets. */
+/* page projets : la liste 项目列表 */
 
-/* Sections communes */
+/* sections */
 
 .all-projects {
     margin: 25px 2.5% 65px;
 }
 
-/* Liste des projets */
+/* la liste */
 
 .project-row {
     display: grid;
@@ -38,7 +38,7 @@
     margin-top: 8px;
 }
 
-/* Mobiles */
+/* mobile 手机 */
 
 @media (max-width: 700px) {
     .project-row {
